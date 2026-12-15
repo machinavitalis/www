@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Brand asset sources stay local; only the web exports the page uses ship
+assets/*
+!assets/web/

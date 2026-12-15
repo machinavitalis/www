@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machina Vitalis — the JAX*y suite</title>
 <meta name="description" content="Open-source JAX tools for machines that move: simulate hybrid dynamical systems, calibrate the robot on your bench, compile controllers to embedded C you can verify.">
+
+<link rel="icon" href="assets/web/favicon.ico" sizes="any">
+<link rel="icon" href="assets/web/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/web/apple-touch-icon.png">
+<link rel="manifest" href="assets/web/site.webmanifest">
+<meta name="theme-color" content="#0a0d12">
+
+<link rel="canonical" href="https://machinavitalis.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Machina Vitalis">
+<meta property="og:title" content="Machina Vitalis — the JAX*y suite">
+<meta property="og:description" content="Open-source JAX tools for machines that move: simulate hybrid dynamical systems, calibrate the robot on your bench, compile controllers to embedded C you can verify.">
+<meta property="og:url" content="https://machinavitalis.com/">
+<meta property="og:image" content="https://machinavitalis.com/assets/web/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Machina Vitalis — every robot is a differential equation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Machina Vitalis — the JAX*y suite">
+<meta name="twitter:description" content="Open-source JAX tools for machines that move: simulate, calibrate, and compile controllers to embedded C you can verify.">
+<meta name="twitter:image" content="https://machinavitalis.com/assets/web/og-image.png">
 <style>
   :root {
     --bg: #0a0d12;
@@ -274,6 +295,78 @@
     * { animation: none !important; }
     .trace.draw { stroke-dashoffset: 0; }
   }
+  /* ---------- early access ---------- */
+  .nav-links { align-items: center; }
+  .nav-links a { white-space: nowrap; }
+  @media (max-width: 420px) { .nav-links a.hide-xs { display: none; } }
+  .nav-links a.nav-cta {
+    color: var(--c-ility);
+    border: 1px solid color-mix(in srgb, var(--c-ility) 45%, transparent);
+    border-radius: 6px; padding: 5px 11px;
+  }
+  .nav-links a.nav-cta:hover { color: var(--text); background: color-mix(in srgb, var(--c-ility) 12%, transparent); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+  .hero-actions .install { margin-top: 0; }
+  .text-cta { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; }
+  .text-cta b { color: var(--c-ility); font-weight: 500; }
+  .text-cta:hover b { text-decoration: underline; text-underline-offset: 3px; }
+
+  .access { margin-top: 72px; scroll-margin-top: 80px; }
+  .access-card {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr; gap: 30px;
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 32px 26px;
+  }
+  .access-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(90deg, var(--c-onomy), var(--c-terity), var(--c-ility));
+  }
+  @media (min-width: 900px) { .access-card { grid-template-columns: 5fr 6fr; gap: 56px; padding: 44px 46px; } }
+  .access .kicker { margin-bottom: 16px; }
+  .access h2 { font-size: clamp(24px, 2.8vw, 32px); line-height: 1.15; font-weight: 650; letter-spacing: -0.01em; margin-bottom: 14px; }
+  .access p.sub { color: var(--muted); font-size: 15.5px; max-width: 440px; margin-bottom: 22px; }
+
+  .access-form { display: flex; flex-direction: column; gap: 18px; }
+  .field-label, .access-form legend {
+    display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .22em;
+    color: var(--faint); margin-bottom: 8px;
+  }
+  .access-form input[type=email], .access-form textarea {
+    width: 100%; background: #0b0f15; color: var(--text);
+    border: 1px solid var(--line); border-radius: 8px;
+    font: 15px/1.4 var(--sans); padding: 12px 14px; resize: vertical;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .access-form input::placeholder, .access-form textarea::placeholder { color: var(--faint); }
+  .access-form input[type=email]:focus, .access-form textarea:focus {
+    outline: none; border-color: var(--c-ility);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-ility) 16%, transparent);
+  }
+  .access-form fieldset { border: 0; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 480px) { .choices { grid-template-columns: 1fr; } }
+  .choice {
+    display: flex; gap: 11px; align-items: center; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px;
+    background: #0b0f15; transition: border-color .15s, background .15s;
+  }
+  .choice:hover { border-color: #2c3a4d; }
+  .choice:has(input:checked) { border-color: color-mix(in srgb, var(--c-ility) 60%, transparent); background: color-mix(in srgb, var(--c-ility) 6%, #0b0f15); }
+  .choice input { accent-color: var(--c-ility); width: 16px; height: 16px; flex: none; }
+  .choice b { display: block; font-size: 14.5px; font-weight: 550; color: var(--text); }
+  .beta-fields { display: grid; gap: 14px; }
+  .beta-fields[hidden] { display: none; }
+  .submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .btn-primary {
+    font-family: var(--mono); font-size: 13px; font-weight: 600;
+    background: var(--c-ility); color: #0a0d12; border: 0; border-radius: 8px;
+    padding: 12px 18px; cursor: pointer; transition: filter .15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  .fine { font-size: 12px; color: var(--faint); }
+  .fine a { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -285,7 +378,8 @@
       <a class="hide-sm" href="#jaxonomy">jaxonomy</a>
       <a class="hide-sm" href="#jaxterity">jaxterity</a>
       <a class="hide-sm" href="#jaxility">jaxility</a>
-      <a href="https://github.com/machinavitalis">GitHub ↗</a>
+      <a class="hide-xs" href="https://github.com/machinavitalis">GitHub ↗</a>
+      <a class="nav-cta" href="#access" data-want="beta">Early access</a>
     </div>
   </div>
 </nav>
@@ -301,7 +395,10 @@
       bench, from its own telemetry. Compile the result to <b>embedded C</b> that's checked,
       step for step, against the workstation build.
     </p>
-    <div class="install"><span class="prompt">$</span> pip install <b>jaxonomy jaxterity jaxility</b></div>
+    <div class="hero-actions">
+      <div class="install"><span class="prompt">$</span> pip install <b>jaxonomy jaxterity jaxility</b></div>
+      <a class="text-cta" href="#access" data-want="beta">Hosted app in private beta · <b>request access →</b></a>
+    </div>
   </div>
   <div class="pipeline">
     <div class="wrap pipe-inner">
@@ -524,6 +621,54 @@
     </section>
 
   </div>
+
+  <!-- ═══════════════ EARLY ACCESS ═══════════════ -->
+  <section class="access" id="access" aria-labelledby="access-title">
+    <div class="access-card">
+      <div class="access-copy">
+        <div class="kicker">HOSTED APP · PRIVATE BETA</div>
+        <h2 id="access-title">The libraries are open.<br>The hosted app is next.</h2>
+        <p class="sub">Get updates, or ask for a seat in the beta.</p>
+      </div>
+
+      <!-- Posts to the Buttondown list; Buttondown shows the confirmation step. -->
+      <form class="access-form" id="access-form" method="post"
+            action="https://buttondown.com/api/emails/embed-subscribe/machinavitalis">
+        <div>
+          <label class="field-label" for="ea-email">EMAIL</label>
+          <input id="ea-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com">
+        </div>
+        <fieldset>
+          <legend>I WANT</legend>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="tag" value="updates" id="ea-updates">
+              <span><b>Updates</b></span></label>
+            <label class="choice"><input type="checkbox" name="tag" value="beta" id="ea-beta">
+              <span><b>Beta access</b></span></label>
+          </div>
+        </fieldset>
+        <div class="beta-fields" id="ea-beta-fields" hidden>
+          <div>
+            <label class="field-label" for="ea-building">WHAT ARE YOU BUILDING?</label>
+            <textarea id="ea-building" name="metadata__building" rows="2" maxlength="500"
+              placeholder="A drone, a battery pack, a robot arm…"></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="ea-breaks">WHAT BREAKS TODAY?</label>
+            <textarea id="ea-breaks" name="metadata__breaks" rows="2" maxlength="500"
+              placeholder="Sim and hardware disagree…"></textarea>
+          </div>
+        </div>
+        <input type="hidden" name="metadata__source" id="ea-source" value="site">
+        <input type="hidden" name="embed" value="1">
+        <div class="submit-row">
+          <button class="btn-primary" type="submit" id="ea-submit">Keep me posted</button>
+          <span class="fine">Confirm by email · unsubscribe anytime · <a href="privacy.html">privacy</a></span>
+        </div>
+      </form>
+
+    </div>
+  </section>
 </main>
 
 <div class="closing wrap">
@@ -537,9 +682,40 @@
       <a href="https://github.com/machinavitalis">github.com/machinavitalis</a>
       &nbsp;·&nbsp; MIT-licensed
       &nbsp;·&nbsp; <a href="https://py.jaxonomy.com">docs</a>
+      &nbsp;·&nbsp; <a href="privacy.html">privacy</a>
     </div>
   </div>
 </footer>
+
+<script>
+(() => {
+  const updates = document.getElementById('ea-updates');
+  const beta = document.getElementById('ea-beta');
+  const fields = document.getElementById('ea-beta-fields');
+  const submit = document.getElementById('ea-submit');
+
+  // Which page or cut sent the visitor: ?src=drone-cut → metadata "source".
+  const src = new URLSearchParams(location.search).get('src');
+  if (src && /^[a-z0-9-]{1,32}$/.test(src)) document.getElementById('ea-source').value = src;
+
+  function sync() {
+    fields.hidden = !beta.checked;
+    fields.querySelectorAll('textarea').forEach(t => { t.required = beta.checked; t.disabled = !beta.checked; });
+    submit.disabled = !beta.checked && !updates.checked;
+    submit.textContent = beta.checked ? 'Request access' : 'Keep me posted';
+  }
+  updates.addEventListener('change', sync);
+  beta.addEventListener('change', sync);
+
+  // "Early access" links open the form with beta ticked.
+  document.querySelectorAll('[data-want="beta"]').forEach(a => a.addEventListener('click', () => {
+    beta.checked = true; sync();
+    setTimeout(() => document.getElementById('ea-email').focus({ preventScroll: true }), 350);
+  }));
+
+  sync();
+})();
+</script>
 
 </body>
 </html>
